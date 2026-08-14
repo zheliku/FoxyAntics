@@ -1,0 +1,64 @@
+root = true
+
+[*]
+charset = utf-8
+
+[*.cs]
+
+# ==================================================
+# Godot C# Naming Style
+# ==================================================
+
+# Classes / Structs / Enums / Interfaces
+dotnet_naming_rule.types_pascal.symbols = types
+dotnet_naming_rule.types_pascal.style = pascal
+dotnet_naming_rule.types_pascal.severity = warning
+
+dotnet_naming_symbols.types.applicable_kinds = class,struct,enum,interface
+dotnet_naming_style.pascal.capitalization = pascal_case
+
+
+# Methods
+dotnet_naming_rule.methods_pascal.symbols = methods
+dotnet_naming_rule.methods_pascal.style = pascal
+dotnet_naming_rule.methods_pascal.severity = warning
+
+dotnet_naming_symbols.methods.applicable_kinds = method
+
+
+# Private fields: _camelCase
+dotnet_naming_rule.private_fields.symbols = private_fields
+dotnet_naming_rule.private_fields.style = private_style
+dotnet_naming_rule.private_fields.severity = warning
+
+dotnet_naming_symbols.private_fields.applicable_kinds = field
+dotnet_naming_symbols.private_fields.applicable_accessibilities = private
+
+dotnet_naming_style.private_style.capitalization = camel_case
+dotnet_naming_style.private_style.required_prefix = _
+
+
+# Constants: UPPER_SNAKE_CASE
+dotnet_naming_rule.constants.symbols = constants
+dotnet_naming_rule.constants.style = upper_snake
+dotnet_naming_rule.constants.severity = warning
+
+dotnet_naming_symbols.constants.applicable_kinds = field
+dotnet_naming_symbols.constants.required_modifiers = const
+
+dotnet_naming_style.upper_snake.capitalization = all_upper
+
+
+# Parameters: camelCase
+dotnet_naming_rule.parameters.symbols = parameters
+dotnet_naming_rule.parameters.style = camel
+dotnet_naming_rule.parameters.severity = warning
+
+dotnet_naming_symbols.parameters.applicable_kinds = parameter
+dotnet_naming_style.camel.capitalization = camel_case
+
+
+# Godot lifecycle methods:
+# _Ready(), _Process(), _PhysicsProcess(), _Input()
+# keep underscore naming
+dotnet_diagnostic.IDE1006.severity = silent

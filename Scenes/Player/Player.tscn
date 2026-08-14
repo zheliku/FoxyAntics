@@ -1,0 +1,150 @@
+[gd_scene format=3 uid="uid://c4hfer4hxk4j"]
+
+[ext_resource type="Script" uid="uid://b6eapvnd74ed4" path="res://Scenes/Player/Player.cs" id="1_ft8w5"]
+[ext_resource type="Texture2D" uid="uid://ix048ftxavv3" path="res://assets/player/player.png" id="1_s0eop"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucit4"]
+size = Vector2(10, 18)
+
+[sub_resource type="Animation" id="Animation_s0eop"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(13, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_h54ih"]
+resource_name = "fall"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(18, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ude3g"]
+resource_name = "hurt"
+length = 0.2
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [Vector2i(11, 0), Vector2i(12, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_ft8w5"]
+resource_name = "idle"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(13, 0), Vector2i(14, 0), Vector2i(15, 0), Vector2i(16, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_jmcll"]
+resource_name = "jump"
+length = 0.1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [Vector2i(17, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_4wape"]
+resource_name = "run"
+length = 0.4
+loop_mode = 1
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Sprite2D:frame_coords")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.2, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 1,
+"values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(2, 0), Vector2i(3, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_h54ih"]
+_data = {
+&"RESET": SubResource("Animation_s0eop"),
+&"fall": SubResource("Animation_h54ih"),
+&"hurt": SubResource("Animation_ude3g"),
+&"idle": SubResource("Animation_ft8w5"),
+&"jump": SubResource("Animation_jmcll"),
+&"run": SubResource("Animation_4wape")
+}
+
+[node name="Player" type="CharacterBody2D" unique_id=460034819 node_paths=PackedStringArray("_sprite2D", "_sound")]
+script = ExtResource("1_ft8w5")
+_sprite2D = NodePath("Sprite2D")
+_sound = NodePath("Sound")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=690807548]
+texture = ExtResource("1_s0eop")
+hframes = 19
+frame = 13
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=274208678]
+position = Vector2(0, 6)
+shape = SubResource("RectangleShape2D_ucit4")
+
+[node name="Label" type="Label" parent="." unique_id=576306246]
+offset_left = -11.0
+offset_top = -45.0
+offset_right = 32.0
+offset_bottom = 30.0
+scale = Vector2(0.5, 0.5)
+text = "sadf
+asdfa
+adasf"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=289567237]
+libraries/ = SubResource("AnimationLibrary_h54ih")
+autoplay = &"idle"
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1056904687]
