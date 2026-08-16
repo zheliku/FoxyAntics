@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bljc8ghrmcs4e"
-path="res://.godot/imported/plant.png-770cc7e552a49586d9822a60b66e3990.ctex"
+uid="uid://3hqxe30fncc4"
+path="res://.godot/imported/plant.png-6699dad8980a2f3c7bb0dd4223dcf76e.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/backgrounds/game_background_3/layers/plant.png"
-dest_files=["res://.godot/imported/plant.png-770cc7e552a49586d9822a60b66e3990.ctex"]
+source_file="res://Assets/backgrounds/game_background_3/layers/plant.png"
+dest_files=["res://.godot/imported/plant.png-6699dad8980a2f3c7bb0dd4223dcf76e.ctex"]
 
 [params]
 

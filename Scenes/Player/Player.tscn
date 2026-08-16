@@ -1,10 +1,15 @@
 [gd_scene format=3 uid="uid://c4hfer4hxk4j"]
 
 [ext_resource type="Script" uid="uid://b6eapvnd74ed4" path="res://Scenes/Player/Player.cs" id="1_ft8w5"]
-[ext_resource type="Texture2D" uid="uid://ix048ftxavv3" path="res://assets/player/player.png" id="1_s0eop"]
+[ext_resource type="PackedScene" uid="uid://nkn7ueh7e5dp" path="res://Scenes/PlayerCam/PlayerCam.tscn" id="2_ft8w5"]
+[ext_resource type="AudioStream" uid="uid://cj71xw2ma6qig" path="res://Assets/sound/jump.wav" id="3_h54ih"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ucit4"]
-size = Vector2(10, 18)
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s0eop"]
+load_path = "res://.godot/imported/player.png-e230e05e2d932a710303ee07f401e40f.ctex"
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_78m1b"]
+radius = 7.0
+height = 22.0
 
 [sub_resource type="Animation" id="Animation_s0eop"]
 length = 0.001
@@ -58,7 +63,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ft8w5"]
 resource_name = "idle"
-length = 0.4
+length = 0.39999999999999997
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -93,7 +98,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_4wape"]
 resource_name = "run"
-length = 0.4
+length = 0.39999999999999997
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -119,19 +124,97 @@ _data = {
 &"run": SubResource("Animation_4wape")
 }
 
-[node name="Player" type="CharacterBody2D" unique_id=460034819 node_paths=PackedStringArray("_sprite2D", "_sound")]
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_4wape"]
+animation = &"fall"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_t26db"]
+animation = &"jump"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_825xp"]
+advance_mode = 2
+advance_expression = "IsFalling == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ji083"]
+advance_mode = 2
+advance_expression = "IsFalling == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_h54ih"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_0kmp4"]
+states/fall/node = SubResource("AnimationNodeAnimation_4wape")
+states/fall/position = Vector2(375.3333, 98.44444)
+states/jump/node = SubResource("AnimationNodeAnimation_t26db")
+states/jump/position = Vector2(533.3334, 100.666664)
+transitions = ["fall", "jump", SubResource("AnimationNodeStateMachineTransition_825xp"), "jump", "fall", SubResource("AnimationNodeStateMachineTransition_ji083"), "Start", "fall", SubResource("AnimationNodeStateMachineTransition_h54ih")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_h54ih"]
+animation = &"idle"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_ude3g"]
+animation = &"run"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_jmcll"]
+advance_mode = 2
+advance_expression = "IsStill == true"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_4wape"]
+advance_mode = 2
+advance_expression = "IsStill == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_i5acl"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_t26db"]
+states/idle/node = SubResource("AnimationNodeAnimation_h54ih")
+states/idle/position = Vector2(384, 114)
+states/run/node = SubResource("AnimationNodeAnimation_ude3g")
+states/run/position = Vector2(550.6666, 112.44445)
+transitions = ["run", "idle", SubResource("AnimationNodeStateMachineTransition_jmcll"), "idle", "run", SubResource("AnimationNodeStateMachineTransition_4wape"), "Start", "idle", SubResource("AnimationNodeStateMachineTransition_i5acl")]
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_jmcll"]
+animation = &"hurt"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_fk5o5"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_ude3g"]
+advance_mode = 2
+advance_expression = "OnFloor == false"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_t26db"]
+advance_mode = 2
+advance_expression = "OnFloor == true"
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_ucit4"]
+states/Air/node = SubResource("AnimationNodeStateMachine_0kmp4")
+states/Air/position = Vector2(556, 63.999996)
+states/Grounded/node = SubResource("AnimationNodeStateMachine_t26db")
+states/Grounded/position = Vector2(372.66666, 64)
+states/Start/position = Vector2(169.33333, 94.09876)
+states/hurt/node = SubResource("AnimationNodeAnimation_jmcll")
+states/hurt/position = Vector2(455.00003, 182.33334)
+transitions = ["Start", "Grounded", SubResource("AnimationNodeStateMachineTransition_fk5o5"), "Grounded", "Air", SubResource("AnimationNodeStateMachineTransition_ude3g"), "Air", "Grounded", SubResource("AnimationNodeStateMachineTransition_t26db")]
+graph_offset = Vector2(4, -34)
+
+[node name="Player" type="CharacterBody2D" unique_id=460034819 node_paths=PackedStringArray("_sprite2D", "_sound", "_label", "_jumpSound")]
+collision_layer = 0
 script = ExtResource("1_ft8w5")
 _sprite2D = NodePath("Sprite2D")
-_sound = NodePath("Sound")
+_sound = NodePath("JumpSound")
+_label = NodePath("Label")
+_jumpSound = NodePath("JumpSound")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=690807548]
-texture = ExtResource("1_s0eop")
+texture = SubResource("CompressedTexture2D_s0eop")
 hframes = 19
 frame = 13
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=274208678]
-position = Vector2(0, 6)
-shape = SubResource("RectangleShape2D_ucit4")
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_78m1b")
+
+[node name="PlayerCam" parent="." unique_id=676797837 instance=ExtResource("2_ft8w5")]
 
 [node name="Label" type="Label" parent="." unique_id=576306246]
 offset_left = -11.0
@@ -147,4 +230,10 @@ adasf"
 libraries/ = SubResource("AnimationLibrary_h54ih")
 autoplay = &"idle"
 
-[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=1056904687]
+[node name="JumpSound" type="AudioStreamPlayer2D" parent="." unique_id=1056904687]
+stream = ExtResource("3_h54ih")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=512717465]
+tree_root = SubResource("AnimationNodeStateMachine_ucit4")
+advance_expression_base_node = NodePath("..")
+anim_player = NodePath("../AnimationPlayer")

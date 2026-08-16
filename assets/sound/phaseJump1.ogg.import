@@ -2,13 +2,13 @@
 
 importer="oggvorbisstr"
 type="AudioStreamOggVorbis"
-uid="uid://cx0bb7ggc7gch"
-path="res://.godot/imported/phaseJump1.ogg-0d0d9c342767fcac65e3d41ca05b5741.oggvorbisstr"
+uid="uid://dtba2dfb3bt7e"
+path="res://.godot/imported/phaseJump1.ogg-8f4cd9ebf6a67df3d5bcaebf766daede.oggvorbisstr"
 
 [deps]
 
-source_file="res://assets/sound/phaseJump1.ogg"
-dest_files=["res://.godot/imported/phaseJump1.ogg-0d0d9c342767fcac65e3d41ca05b5741.oggvorbisstr"]
+source_file="res://Assets/sound/phaseJump1.ogg"
+dest_files=["res://.godot/imported/phaseJump1.ogg-8f4cd9ebf6a67df3d5bcaebf766daede.oggvorbisstr"]
 
 [params]
 

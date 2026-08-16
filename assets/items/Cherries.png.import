@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c0yqo6g5qsgxd"
-path="res://.godot/imported/Cherries.png-aa1cc159689ad7f5cd3ac7eae9f3276d.ctex"
+uid="uid://b3pi5388gjer8"
+path="res://.godot/imported/Cherries.png-9a57b35db9249fe83da5083090a3c949.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/items/Cherries.png"
-dest_files=["res://.godot/imported/Cherries.png-aa1cc159689ad7f5cd3ac7eae9f3276d.ctex"]
+source_file="res://Assets/items/Cherries.png"
+dest_files=["res://.godot/imported/Cherries.png-9a57b35db9249fe83da5083090a3c949.ctex"]
 
 [params]
 

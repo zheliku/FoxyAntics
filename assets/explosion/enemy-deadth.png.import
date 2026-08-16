@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://r5r0r81hlkq7"
-path="res://.godot/imported/enemy-deadth.png-04558e4115721fa60d2c0635d9d7931c.ctex"
+uid="uid://dmon32whjtxrb"
+path="res://.godot/imported/enemy-deadth.png-f420b2792a4cacd2ff20f7fe69ef9034.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/explosion/enemy-deadth.png"
-dest_files=["res://.godot/imported/enemy-deadth.png-04558e4115721fa60d2c0635d9d7931c.ctex"]
+source_file="res://Assets/explosion/enemy-deadth.png"
+dest_files=["res://.godot/imported/enemy-deadth.png-f420b2792a4cacd2ff20f7fe69ef9034.ctex"]
 
 [params]
 

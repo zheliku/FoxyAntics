@@ -3,19 +3,33 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
+	private enum PlayerState { IDLE, RUN, JUMP, FALL, HURT }
+    
+    [Export(PropertyHint.Range, "0,1000,1")]
+	public float Gravity = 690.0f;
+
 	[Export(PropertyHint.Range, "0,1000,1")]
 	public float Speed = 120.0f;
 
 	[Export(PropertyHint.Range, "-1000,0,1")]
-	public float JumpVelocity = -360.0f;
+	public float JumpVelocity = -270.0f;
     
     [Export(PropertyHint.Range, "0,1000,1")]
-    public float MaxFallVelocity = 400.0f;
+    public float MaxFallVelocity = 300.0f;
 
 	[Export] private Sprite2D _sprite2D;
 	[Export] private AudioStreamPlayer2D _sound;
 
-	public override void _PhysicsProcess(double delta)
+	[Export] private Label _label;
+	[Export] private AudioStreamPlayer2D _jumpSound;
+
+	private PlayerState _state = PlayerState.IDLE;
+
+	public bool IsStill => Mathf.IsZeroApprox(Velocity.X);
+	public bool IsFalling => Velocity.Y > 0.0f;
+	public bool OnFloor => IsOnFloor();
+
+    public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
 
@@ -24,14 +38,14 @@ public partial class Player : CharacterBody2D
 		// Add the gravity.
 		if (!IsOnFloor())
 		{
-			velocity += GetGravity() * (float)delta;
+			velocity.Y += Gravity * (float)delta;
 		}
 
 		// Handle Jump.
 		if (Input.IsActionJustPressed("jump") && IsOnFloor())
 		{
 			velocity.Y = JumpVelocity;
-            SoundManager.PlayClip(_sound, SoundManager.SOUND_JUMP);
+			_jumpSound.Play();
 		}
 
 		if (Input.IsActionPressed("left"))
@@ -50,5 +64,7 @@ public partial class Player : CharacterBody2D
 
 		Velocity = velocity;
 		MoveAndSlide();
+
+		_label.Text = $"Velocity: {Velocity}\nState: {_state}";
 	}
 }
