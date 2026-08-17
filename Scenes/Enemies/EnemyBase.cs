@@ -5,7 +5,7 @@ public partial class EnemyBase : CharacterBody2D
 {
 	[Export] protected VisibleOnScreenNotifier2D ScreenNotifier;
     [Export] protected AnimatedSprite2D AnimatedSprite2D;
-    [Export] protected HitBox HitBox;
+    [Export] protected Area2D HitBox;
     
     [Export] protected float Speed = 30.0f;
     [Export] protected float Gravity = 800.0f;

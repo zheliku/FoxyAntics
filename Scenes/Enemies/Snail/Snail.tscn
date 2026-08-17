@@ -5,10 +5,9 @@
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_m1s7c"]
 radius = 11.0
-height = 34.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_3lxj6"]
-size = Vector2(34, 22)
+size = Vector2(32, 22)
 
 [node name="Snail" unique_id=543634526 node_paths=PackedStringArray("_floorDetect") instance=ExtResource("1_h5qp1")]
 script = ExtResource("2_tgnkg")
@@ -18,15 +17,12 @@ _floorDetect = NodePath("FloorDetect")
 autoplay = "snail"
 
 [node name="CollisionShape2D" parent="." index="1" unique_id=1994740130]
-position = Vector2(2, 1)
+position = Vector2(0, 1)
 rotation = 1.5707964
 shape = SubResource("CapsuleShape2D_m1s7c")
 
-[node name="HitBox" parent="." index="3" unique_id=1911436964]
-script = null
-
-[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=491525576]
-position = Vector2(2, 1)
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1911436964) index="0" unique_id=491525576]
+position = Vector2(1, 1)
 shape = SubResource("RectangleShape2D_3lxj6")
 
 [node name="FloorDetect" type="RayCast2D" parent="." index="4" unique_id=1788762100]
