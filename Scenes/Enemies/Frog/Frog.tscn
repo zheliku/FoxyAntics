@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bso4kw2xn5w6b"]
+
+[ext_resource type="PackedScene" uid="uid://bmoalljm1tvbg" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_wocr3"]
+[ext_resource type="Script" uid="uid://d0u5em5swd48j" path="res://Scenes/Enemies/Frog/Frog.cs" id="2_qthob"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_wocr3"]
+radius = 7.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wocr3"]
+size = Vector2(19, 14)
+
+[node name="Frog" unique_id=543634526 instance=ExtResource("1_wocr3")]
+script = ExtResource("2_qthob")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=2146467684]
+animation = &"frog_idle"
+autoplay = "frog_idle"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1994740130]
+position = Vector2(0, 1)
+shape = SubResource("CircleShape2D_wocr3")
+
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1911436964) index="0" unique_id=491525576]
+position = Vector2(-0.5, 1)
+shape = SubResource("RectangleShape2D_wocr3")
+
+[node name="VisibleOnScreen" parent="." index="3" unique_id=566122056]
+rect = Rect2(-10, -6, 20, 14)
+
+[node name="Timer" parent="." index="4" unique_id=1919150798]
+one_shot = true
+
+[editable path="HitBox"]

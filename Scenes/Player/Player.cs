@@ -3,9 +3,16 @@ using System;
 
 public partial class Player : CharacterBody2D
 {
-	private enum PlayerState { IDLE, RUN, JUMP, FALL, HURT }
-    
-    [Export(PropertyHint.Range, "0,1000,1")]
+	private enum PlayerState
+	{
+		IDLE,
+		RUN,
+		JUMP,
+		FALL,
+		HURT
+	}
+
+	[Export(PropertyHint.Range, "0,1000,1")]
 	public float Gravity = 690.0f;
 
 	[Export(PropertyHint.Range, "0,1000,1")]
@@ -13,9 +20,9 @@ public partial class Player : CharacterBody2D
 
 	[Export(PropertyHint.Range, "-1000,0,1")]
 	public float JumpVelocity = -270.0f;
-    
-    [Export(PropertyHint.Range, "0,1000,1")]
-    public float MaxFallVelocity = 300.0f;
+
+	[Export(PropertyHint.Range, "0,1000,1")]
+	public float MaxFallVelocity = 300.0f;
 
 	[Export] private Sprite2D _sprite2D;
 	[Export] private AudioStreamPlayer2D _sound;
@@ -29,7 +36,12 @@ public partial class Player : CharacterBody2D
 	public bool IsFalling => Velocity.Y > 0.0f;
 	public bool OnFloor => IsOnFloor();
 
-    public override void _PhysicsProcess(double delta)
+	public override void _EnterTree()
+	{
+		AddToGroup(GameConstants.GROUP_PLAYER);
+	}
+
+	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
 

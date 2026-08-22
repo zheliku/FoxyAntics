@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://ccqml0j04olkj" path="res://Scenes/Enemies/EnemyBase.cs" id="1_m1s7c"]
 [ext_resource type="Texture2D" uid="uid://qpbmabv7laqi" path="res://Assets/enemies/eagle/eagle-attack.png" id="1_p6c21"]
 [ext_resource type="Texture2D" uid="uid://bjspi2i57po7i" path="res://Assets/enemies/frog/frog_sheet.png" id="2_srcxp"]
-[ext_resource type="PackedScene" uid="uid://eeukf3327i64" path="res://Scenes/Hitbox/HitBox.tscn" id="4_2a3kf"]
+[ext_resource type="PackedScene" uid="uid://eeukf3327i64" path="res://Scenes/HitBox/HitBox.tscn" id="4_2a3kf"]
 
 [sub_resource type="AtlasTexture" id="AtlasTexture_obdxo"]
 atlas = ExtResource("1_p6c21")
@@ -176,22 +176,29 @@ animations = [{
 "speed": 14.0
 }]
 
-[node name="EnemyBase" type="CharacterBody2D" unique_id=543634526 node_paths=PackedStringArray("ScreenNotifier", "AnimatedSprite2D", "HitBox")]
+[node name="EnemyBase" type="CharacterBody2D" unique_id=543634526 node_paths=PackedStringArray("ScreenNotifier", "AnimatedSprite2D", "HitBox", "Timer")]
 collision_layer = 0
 script = ExtResource("1_m1s7c")
 ScreenNotifier = NodePath("VisibleOnScreen")
 AnimatedSprite2D = NodePath("AnimatedSprite2D")
 HitBox = NodePath("HitBox")
+Timer = NodePath("Timer")
 
 [node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=2146467684]
+scale = Vector2(0.75, 0.75)
 sprite_frames = SubResource("SpriteFrames_pu86i")
 animation = &"snail"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1994740130]
 
-[node name="VisibleOnScreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=566122056]
-
 [node name="HitBox" parent="." unique_id=1911436964 instance=ExtResource("4_2a3kf")]
-script = null
+collision_layer = 2
+collision_mask = 16
+
+[node name="VisibleOnScreen" type="VisibleOnScreenNotifier2D" parent="." unique_id=566122056]
+rect = Rect2(-11, -7, 25, 15)
+
+[node name="Timer" type="Timer" parent="." unique_id=1919150798]
+wait_time = 3.0
 
 [editable path="HitBox"]

@@ -1,0 +1,20 @@
+[gd_scene format=3 uid="uid://b2dpvxhjoy0oa"]
+
+[ext_resource type="Texture2D" uid="uid://uek6jc0qyoif" path="res://Assets/items/bullet1.png" id="1_37sq4"]
+[ext_resource type="Script" uid="uid://b2re4o814a305" path="res://Scenes/Bullet/BulletBase.cs" id="1_kjcpe"]
+[ext_resource type="PackedScene" uid="uid://bxoetrrfb1g86" path="res://Scenes/LifeTime/LifeTime.tscn" id="3_liimk"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_kjcpe"]
+radius = 9.055386
+
+[node name="BulletBase" type="Area2D" unique_id=1082472705]
+script = ExtResource("1_kjcpe")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=123944892]
+texture = ExtResource("1_37sq4")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=2140225612]
+shape = SubResource("CircleShape2D_kjcpe")
+
+[node name="LifeTime" parent="." unique_id=732812079 instance=ExtResource("3_liimk")]
+_lifeTime = 1.0

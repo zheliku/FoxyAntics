@@ -1,0 +1,30 @@
+[gd_scene format=3 uid="uid://txhdxvqj0hml"]
+
+[ext_resource type="PackedScene" uid="uid://bmoalljm1tvbg" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_euo1a"]
+[ext_resource type="Script" uid="uid://b2rdnulsf8xqd" path="res://Scenes/Enemies/Eagle/Eagle.cs" id="2_8eptn"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_euo1a"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_8eptn"]
+radius = 14.0
+
+[node name="Eagle" unique_id=543634526 instance=ExtResource("1_euo1a")]
+collision_mask = 0
+script = ExtResource("2_8eptn")
+
+[node name="AnimatedSprite2D" parent="." index="0" unique_id=2146467684]
+animation = &"eagle"
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=1994740130]
+shape = SubResource("CircleShape2D_euo1a")
+
+[node name="CollisionShape2D" parent="HitBox" parent_id_path=PackedInt32Array(1911436964) index="0" unique_id=491525576]
+shape = SubResource("CircleShape2D_8eptn")
+
+[node name="PlayerDetect" type="RayCast2D" parent="." index="5" unique_id=530801305]
+target_position = Vector2(0, 250)
+collision_mask = 4
+collide_with_areas = true
+collide_with_bodies = false
+
+[editable path="HitBox"]

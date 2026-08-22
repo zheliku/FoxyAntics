@@ -6,19 +6,36 @@ charset = utf-8
 [*.cs]
 
 # ==================================================
-# Godot C# Naming Style
+# C# / Godot Naming Style
 # ==================================================
 
-# Classes / Structs / Enums / Interfaces
+# --------------------------------------------------
+# Types
+# class / struct / enum / interface / record
+# PascalCase
+# --------------------------------------------------
+
 dotnet_naming_rule.types_pascal.symbols = types
 dotnet_naming_rule.types_pascal.style = pascal
 dotnet_naming_rule.types_pascal.severity = warning
 
-dotnet_naming_symbols.types.applicable_kinds = class,struct,enum,interface
+dotnet_naming_symbols.types.applicable_kinds = class,struct,enum,interface,record
+
 dotnet_naming_style.pascal.capitalization = pascal_case
 
 
+# --------------------------------------------------
 # Methods
+# PascalCase
+#
+# Godot lifecycle methods such as:
+# _Ready()
+# _Process()
+# _PhysicsProcess()
+# _Input()
+# are handled separately below.
+# --------------------------------------------------
+
 dotnet_naming_rule.methods_pascal.symbols = methods
 dotnet_naming_rule.methods_pascal.style = pascal
 dotnet_naming_rule.methods_pascal.severity = warning
@@ -26,39 +43,174 @@ dotnet_naming_rule.methods_pascal.severity = warning
 dotnet_naming_symbols.methods.applicable_kinds = method
 
 
-# Private fields: _camelCase
+# --------------------------------------------------
+# Private fields
+# _camelCase
+# --------------------------------------------------
+
 dotnet_naming_rule.private_fields.symbols = private_fields
-dotnet_naming_rule.private_fields.style = private_style
+dotnet_naming_rule.private_fields.style = private_field_style
 dotnet_naming_rule.private_fields.severity = warning
 
 dotnet_naming_symbols.private_fields.applicable_kinds = field
 dotnet_naming_symbols.private_fields.applicable_accessibilities = private
 
-dotnet_naming_style.private_style.capitalization = camel_case
-dotnet_naming_style.private_style.required_prefix = _
+dotnet_naming_style.private_field_style.capitalization = camel_case
+dotnet_naming_style.private_field_style.required_prefix = _
 
 
-# Constants: UPPER_SNAKE_CASE
+# --------------------------------------------------
+# Protected fields
+# PascalCase
+# --------------------------------------------------
+
+dotnet_naming_rule.protected_fields.symbols = protected_fields
+dotnet_naming_rule.protected_fields.style = pascal
+dotnet_naming_rule.protected_fields.severity = warning
+
+dotnet_naming_symbols.protected_fields.applicable_kinds = field
+dotnet_naming_symbols.protected_fields.applicable_accessibilities = protected
+
+
+# --------------------------------------------------
+# Public fields
+# PascalCase
+# --------------------------------------------------
+
+dotnet_naming_rule.public_fields.symbols = public_fields
+dotnet_naming_rule.public_fields.style = pascal
+dotnet_naming_rule.public_fields.severity = warning
+
+dotnet_naming_symbols.public_fields.applicable_kinds = field
+dotnet_naming_symbols.public_fields.applicable_accessibilities = public
+
+
+# --------------------------------------------------
+# Internal fields
+# PascalCase
+# --------------------------------------------------
+
+dotnet_naming_rule.internal_fields.symbols = internal_fields
+dotnet_naming_rule.internal_fields.style = pascal
+dotnet_naming_rule.internal_fields.severity = warning
+
+dotnet_naming_symbols.internal_fields.applicable_kinds = field
+dotnet_naming_symbols.internal_fields.applicable_accessibilities = internal
+
+
+# --------------------------------------------------
+# Constants
+# PascalCase
+#
+# Recommended C# style:
+# MaxHealth
+# DefaultSpeed
+# MaxPlayerCount
+# --------------------------------------------------
+
 dotnet_naming_rule.constants.symbols = constants
-dotnet_naming_rule.constants.style = upper_snake
+dotnet_naming_rule.constants.style = pascal
 dotnet_naming_rule.constants.severity = warning
 
 dotnet_naming_symbols.constants.applicable_kinds = field
 dotnet_naming_symbols.constants.required_modifiers = const
 
-dotnet_naming_style.upper_snake.capitalization = all_upper
 
+# --------------------------------------------------
+# Parameters
+# camelCase
+# --------------------------------------------------
 
-# Parameters: camelCase
 dotnet_naming_rule.parameters.symbols = parameters
 dotnet_naming_rule.parameters.style = camel
 dotnet_naming_rule.parameters.severity = warning
 
 dotnet_naming_symbols.parameters.applicable_kinds = parameter
+
 dotnet_naming_style.camel.capitalization = camel_case
 
 
-# Godot lifecycle methods:
-# _Ready(), _Process(), _PhysicsProcess(), _Input()
-# keep underscore naming
-dotnet_diagnostic.IDE1006.severity = silent
+# --------------------------------------------------
+# Local variables
+# camelCase
+# --------------------------------------------------
+
+dotnet_naming_rule.locals_camel.symbols = locals
+dotnet_naming_rule.locals_camel.style = camel
+dotnet_naming_rule.locals_camel.severity = warning
+
+dotnet_naming_symbols.locals.applicable_kinds = local
+
+# Reuse camelCase style
+# camel.capitalization = camel_case
+
+
+# --------------------------------------------------
+# Properties
+# PascalCase
+# --------------------------------------------------
+
+dotnet_naming_rule.properties_pascal.symbols = properties
+dotnet_naming_rule.properties_pascal.style = pascal
+dotnet_naming_rule.properties_pascal.severity = warning
+
+dotnet_naming_symbols.properties.applicable_kinds = property
+
+
+# --------------------------------------------------
+# Events
+# PascalCase
+# --------------------------------------------------
+
+dotnet_naming_rule.events_pascal.symbols = events
+dotnet_naming_rule.events_pascal.style = pascal
+dotnet_naming_rule.events_pascal.severity = warning
+
+dotnet_naming_symbols.events.applicable_kinds = event
+
+
+# ==================================================
+# Godot-specific exceptions
+# ==================================================
+
+# Godot lifecycle methods use leading underscore:
+#
+# _Ready()
+# _Process(double delta)
+# _PhysicsProcess(double delta)
+# _Input(InputEvent @event)
+# _UnhandledInput(InputEvent @event)
+#
+# Suppress naming diagnostic for these specific methods.
+# Do NOT disable IDE1006 globally.
+# ==================================================
+
+dotnet_diagnostic.IDE1006.severity = warning
+
+dotnet_naming_rule.godot_lifecycle_methods.symbols = godot_lifecycle_methods
+dotnet_naming_rule.godot_lifecycle_methods.style = godot_method_style
+dotnet_naming_rule.godot_lifecycle_methods.severity = none
+
+dotnet_naming_symbols.godot_lifecycle_methods.applicable_kinds = method
+dotnet_naming_symbols.godot_lifecycle_methods.applicable_names = _Ready,_Process,_PhysicsProcess,_Input,_UnhandledInput,_ExitTree,_EnterTree,_Notification,_Draw,_GetConfigurationWarnings
+
+dotnet_naming_style.godot_method_style.capitalization = pascal_case
+dotnet_naming_style.godot_method_style.required_prefix = _
+
+
+# ==================================================
+# Recommended formatting
+# ==================================================
+
+# Braces
+csharp_new_line_before_open_brace = all
+
+# Indentation
+csharp_indent_case_contents = true
+csharp_indent_switch_labels = true
+
+# Usings
+dotnet_sort_system_directives_first = true
+
+# Prefer explicit accessibility modifiers
+dotnet_style_require_accessibility_modifiers = always:warning

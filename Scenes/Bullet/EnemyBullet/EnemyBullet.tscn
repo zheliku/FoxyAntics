@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://cr63bl81lxvpd"]
+
+[ext_resource type="PackedScene" uid="uid://b2dpvxhjoy0oa" path="res://Scenes/Bullet/BulletBase.tscn" id="1_nbcl2"]
+[ext_resource type="Texture2D" uid="uid://b6pc28qtxkdhp" path="res://Assets/items/bullet2.png" id="2_4oc2p"]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_nbcl2"]
+radius = 4.0
+
+[node name="EnemyBullet" unique_id=1082472705 instance=ExtResource("1_nbcl2")]
+collision_layer = 8
+collision_mask = 4
+
+[node name="Sprite2D" parent="." index="0" unique_id=123944892]
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("2_4oc2p")
+
+[node name="CollisionShape2D" parent="." index="1" unique_id=2140225612]
+shape = SubResource("CircleShape2D_nbcl2")

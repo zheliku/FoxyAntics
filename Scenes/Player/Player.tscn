@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b6eapvnd74ed4" path="res://Scenes/Player/Player.cs" id="1_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://nkn7ueh7e5dp" path="res://Scenes/PlayerCam/PlayerCam.tscn" id="2_ft8w5"]
 [ext_resource type="AudioStream" uid="uid://cj71xw2ma6qig" path="res://Assets/sound/jump.wav" id="3_h54ih"]
+[ext_resource type="PackedScene" uid="uid://eeukf3327i64" path="res://Scenes/HitBox/HitBox.tscn" id="4_ude3g"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s0eop"]
 load_path = "res://.godot/imported/player.png-e230e05e2d932a710303ee07f401e40f.ctex"
@@ -63,7 +64,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_ft8w5"]
 resource_name = "idle"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -98,7 +99,7 @@ tracks/0/keys = {
 
 [sub_resource type="Animation" id="Animation_4wape"]
 resource_name = "run"
-length = 0.39999999999999997
+length = 0.4
 loop_mode = 1
 step = 0.1
 tracks/0/type = "value"
@@ -197,6 +198,10 @@ states/hurt/position = Vector2(455.00003, 182.33334)
 transitions = ["Start", "Grounded", SubResource("AnimationNodeStateMachineTransition_fk5o5"), "Grounded", "Air", SubResource("AnimationNodeStateMachineTransition_ude3g"), "Air", "Grounded", SubResource("AnimationNodeStateMachineTransition_t26db")]
 graph_offset = Vector2(4, -34)
 
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_euo1a"]
+radius = 7.0
+height = 22.0
+
 [node name="Player" type="CharacterBody2D" unique_id=460034819 node_paths=PackedStringArray("_sprite2D", "_sound", "_label", "_jumpSound")]
 collision_layer = 0
 script = ExtResource("1_ft8w5")
@@ -237,3 +242,13 @@ stream = ExtResource("3_h54ih")
 tree_root = SubResource("AnimationNodeStateMachine_ucit4")
 advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
+
+[node name="HitBox" parent="." unique_id=1911436964 instance=ExtResource("4_ude3g")]
+collision_layer = 4
+collision_mask = 10
+
+[node name="CollisionShape2D" parent="HitBox" index="0" unique_id=491525576]
+position = Vector2(0, 5)
+shape = SubResource("CapsuleShape2D_euo1a")
+
+[editable path="HitBox"]

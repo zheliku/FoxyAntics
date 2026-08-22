@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://bxoetrrfb1g86"]
+
+[ext_resource type="Script" uid="uid://je66gurfgeeb" path="res://Scenes/LifeTime/LifeTime.cs" id="1_vmrl7"]
+
+[node name="LifeTime" type="Node" unique_id=732812079 node_paths=PackedStringArray("_timer")]
+script = ExtResource("1_vmrl7")
+_timer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="." unique_id=2058492007]
+wait_time = 30.0
+one_shot = true
+autostart = true

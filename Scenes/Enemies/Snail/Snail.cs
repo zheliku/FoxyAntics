@@ -7,9 +7,7 @@ public partial class Snail : EnemyBase
 
     public override void _PhysicsProcess(double delta)
     {
-        var velocity = Velocity;
-
-        velocity.Y += Gravity * (float)delta;
+        var velocity = ApplyGravity(delta);
 
         if (IsOnFloor())
         {
@@ -26,7 +24,7 @@ public partial class Snail : EnemyBase
         }
     }
 
-    private void Flip()
+    protected override void Flip()
     {
         AnimatedSprite2D.FlipH = !AnimatedSprite2D.FlipH;
         _floorDetect.Position = new Vector2(
