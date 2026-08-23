@@ -3,17 +3,34 @@ using System;
 
 public partial class SignalHub : Node
 {
-    public static SignalHub Instance { get; private set; }
+	public static SignalHub Instance { get; private set; }
 
-    [Signal] public delegate void OnCreateBulletEventHandler(Vector2 position, Vector2 direction, float speed, PackedScene bulletScene);
+	[Signal] 
+	public delegate void OnCreateBulletEventHandler(Vector2 position, Vector2 direction, float speed, PackedScene bulletScene);
+	
+	[Signal]
+	public delegate void OnCreateExplosionEventHandler(Vector2 position);
+	
+	[Signal]
+	public delegate void OnCreatePickupEventHandler(Vector2 position);
 
-    public override void _Ready()
-    {
-        Instance = this;
-    }
+	public override void _Ready()
+	{
+		Instance = this;
+	}
 
-    public void EmitCreateBullet(Vector2 position, Vector2 direction, float speed, PackedScene bulletScene)
-    {
-        EmitSignal(SignalName.OnCreateBullet, position, direction, speed, bulletScene);
-    }
+	public static void EmitCreateBullet(Vector2 position, Vector2 direction, float speed, PackedScene bulletScene)
+	{
+		Instance.EmitSignal(SignalName.OnCreateBullet, position, direction, speed, bulletScene);
+	}
+	
+	public static void EmitCreateExplosion(Vector2 position)
+	{
+		Instance.EmitSignal(SignalName.OnCreateExplosion, position);
+	}
+	
+	public static void EmitCreatePickup(Vector2 position)
+	{
+		Instance.EmitSignal(SignalName.OnCreatePickup, position);
+	}
 }

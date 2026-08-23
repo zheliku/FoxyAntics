@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://oggdd0yg8in1"]
 
 [ext_resource type="Script" uid="uid://bgv6xt0ucoa48" path="res://Scenes/ObjectMaker/ObjectMaker.cs" id="1_ofyif"]
+[ext_resource type="PackedScene" uid="uid://dqtieift6vkhn" path="res://Scenes/Explosion/Explosion.tscn" id="2_s6w33"]
+[ext_resource type="PackedScene" uid="uid://bb2e78q1w1u4l" path="res://Scenes/FruitPickup/FruitPickup.tscn" id="3_8m8le"]
 
 [node name="ObjectMaker" type="Node" unique_id=848620275]
 script = ExtResource("1_ofyif")
+_explosionScene = ExtResource("2_s6w33")
+_pickupScene = ExtResource("3_8m8le")

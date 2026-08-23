@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://c5h2eblyr4rgn"]
+
+[ext_resource type="Script" uid="uid://bhmj1augco5gq" path="res://Scenes/Sooter/Shooter.cs" id="1_gb5iy"]
+
+[node name="Shooter" type="Node2D" unique_id=972794963 node_paths=PackedStringArray("_sound", "_shootTimer")]
+script = ExtResource("1_gb5iy")
+_sound = NodePath("Sound")
+_shootTimer = NodePath("Timer")
+
+[node name="Timer" type="Timer" parent="." unique_id=339984477]
+autostart = true
+
+[node name="Sound" type="AudioStreamPlayer2D" parent="." unique_id=904275226]

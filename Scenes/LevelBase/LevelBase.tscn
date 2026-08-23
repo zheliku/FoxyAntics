@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://txhdxvqj0hml" path="res://Scenes/Enemies/Eagle/Eagle.tscn" id="6_ooqsx"]
 [ext_resource type="PackedScene" uid="uid://cq66ode1x02ts" path="res://Scenes/Bullet/PlayerBullet/PlayerBullet.tscn" id="7_txgif"]
 [ext_resource type="PackedScene" uid="uid://oggdd0yg8in1" path="res://Scenes/ObjectMaker/ObjectMaker.tscn" id="8_o536s"]
+[ext_resource type="PackedScene" uid="uid://dqtieift6vkhn" path="res://Scenes/Explosion/Explosion.tscn" id="9_dufl6"]
+[ext_resource type="PackedScene" uid="uid://bb2e78q1w1u4l" path="res://Scenes/FruitPickup/FruitPickup.tscn" id="10_hcoko"]
 
 [node name="LevelBase" type="Node2D" unique_id=1680963523]
 script = ExtResource("1_5ufo3")
@@ -38,3 +40,15 @@ position = Vector2(313, -82)
 position = Vector2(263, -195)
 
 [node name="ObjectMaker" parent="." unique_id=848620275 instance=ExtResource("8_o536s")]
+_explosionScene = ExtResource("9_dufl6")
+
+[node name="PickUps" type="Node" parent="." unique_id=452434668]
+
+[node name="FruitPickup" parent="PickUps" unique_id=1969870276 instance=ExtResource("10_hcoko")]
+position = Vector2(311, -31)
+
+[node name="FruitPickup2" parent="PickUps" unique_id=2029245601 instance=ExtResource("10_hcoko")]
+position = Vector2(341, -30)
+
+[node name="FruitPickup3" parent="PickUps" unique_id=634168779 instance=ExtResource("10_hcoko")]
+position = Vector2(374, -31)

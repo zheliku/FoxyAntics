@@ -2,15 +2,19 @@
 
 [ext_resource type="PackedScene" uid="uid://bmoalljm1tvbg" path="res://Scenes/Enemies/EnemyBase.tscn" id="1_euo1a"]
 [ext_resource type="Script" uid="uid://b2rdnulsf8xqd" path="res://Scenes/Enemies/Eagle/Eagle.cs" id="2_8eptn"]
+[ext_resource type="PackedScene" uid="uid://c5h2eblyr4rgn" path="res://Scenes/Sooter/Shooter.tscn" id="3_f4258"]
+[ext_resource type="PackedScene" uid="uid://cr63bl81lxvpd" path="res://Scenes/Bullet/EnemyBullet/EnemyBullet.tscn" id="4_qhy2t"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_euo1a"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_8eptn"]
 radius = 14.0
 
-[node name="Eagle" unique_id=543634526 instance=ExtResource("1_euo1a")]
+[node name="Eagle" unique_id=543634526 node_paths=PackedStringArray("_shooter", "_playerDetect") instance=ExtResource("1_euo1a")]
 collision_mask = 0
 script = ExtResource("2_8eptn")
+_shooter = NodePath("Shooter")
+_playerDetect = NodePath("PlayerDetect")
 
 [node name="AnimatedSprite2D" parent="." index="0" unique_id=2146467684]
 animation = &"eagle"
@@ -26,5 +30,9 @@ target_position = Vector2(0, 250)
 collision_mask = 4
 collide_with_areas = true
 collide_with_bodies = false
+
+[node name="Shooter" parent="." index="6" unique_id=972794963 instance=ExtResource("3_f4258")]
+_bulletScene = ExtResource("4_qhy2t")
+_speed = 150.0
 
 [editable path="HitBox"]
