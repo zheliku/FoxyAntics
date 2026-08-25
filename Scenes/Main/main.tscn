@@ -1,16 +1,9 @@
 [gd_scene format=3 uid="uid://m54n8xdlyydl"]
 
 [ext_resource type="Script" uid="uid://bo225fhu24881" path="res://Scenes/Main/Main.cs" id="1_lixft"]
-[ext_resource type="Texture2D" uid="uid://bkc47bwilc7du" path="res://Assets/backgrounds/game_background_3/game_background_3.1.png" id="2_qw60k"]
-[ext_resource type="AudioStream" uid="uid://bkp7gdgmxav6b" path="res://Assets/sound/Farm Frolics.ogg" id="3_qw60k"]
-[ext_resource type="FontFile" uid="uid://bi5uktw2hvfqc" path="res://Assets/fonts/LuckiestGuy-Regular.ttf" id="4_5yls4"]
-
-[sub_resource type="LabelSettings" id="LabelSettings_ucit4"]
-font = ExtResource("4_5yls4")
-font_size = 84
-font_color = Color(0.20784314, 0.12941177, 0.3529412, 1)
-outline_size = 12
-outline_color = Color(0.7218587, 0.7218587, 0.7218587, 1)
+[ext_resource type="Texture2D" uid="uid://bkc47bwilc7du" path="res://assets/backgrounds/game_background_3/game_background_3.1.png" id="2_qw60k"]
+[ext_resource type="AudioStream" uid="uid://bkp7gdgmxav6b" path="res://assets/sound/Farm Frolics.ogg" id="3_qw60k"]
+[ext_resource type="LabelSettings" uid="uid://bkhmaf68aeims" path="res://Resources/TitleLabel.tres" id="4_5yls4"]
 
 [node name="Main" type="Control" unique_id=1348759715]
 layout_mode = 3
@@ -49,6 +42,6 @@ offset_bottom = 42.5
 grow_horizontal = 2
 grow_vertical = 2
 text = "Foxy Antics"
-label_settings = SubResource("LabelSettings_ucit4")
+label_settings = ExtResource("4_5yls4")
 horizontal_alignment = 1
 vertical_alignment = 1

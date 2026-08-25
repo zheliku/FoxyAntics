@@ -1,0 +1,131 @@
+[gd_scene format=3 uid="uid://qb4vhet4lbw6"]
+
+[ext_resource type="Script" uid="uid://nthnqklq4wkm" path="res://Scenes/GameHud/GameHud.cs" id="1_b5xnd"]
+[ext_resource type="LabelSettings" uid="uid://uq2piu0nn0t1" path="res://Resources/LabelWhite48.tres" id="1_t7gxx"]
+[ext_resource type="Texture2D" uid="uid://dxt02df223ava" path="res://assets/items/pixel heart 2.png" id="2_j1i8v"]
+[ext_resource type="LabelSettings" uid="uid://cqq26gdonkt0t" path="res://Resources/GameUILabel84.tres" id="3_3dupa"]
+[ext_resource type="FontFile" uid="uid://bi5uktw2hvfqc" path="res://assets/fonts/LuckiestGuy-Regular.ttf" id="4_r2chx"]
+[ext_resource type="AudioStream" uid="uid://birqhp2nt2ah8" path="res://assets/sound/you_win.ogg" id="5_53mpo"]
+[ext_resource type="AudioStream" uid="uid://bs8m3e4g60le4" path="res://assets/sound/game_over.ogg" id="6_gotej"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_53mpo"]
+font = ExtResource("4_r2chx")
+font_size = 64
+font_color = Color(0.56788945, 0.039368402, 0.37187234, 1)
+outline_size = 12
+outline_color = Color(0.7218587, 0.7218587, 0.7218587, 1)
+
+[node name="GameHud" type="Control" unique_id=1768064897 node_paths=PackedStringArray("_colorRect", "_gameOverLabel", "_scoreLabel", "_completeTimer", "_youWinSound", "_gameOverSound", "_hBHearts")]
+process_mode = 3
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_b5xnd")
+_colorRect = NodePath("ColorRect")
+_gameOverLabel = NodePath("ColorRect/VBoxContainer/GameOverLabel")
+_scoreLabel = NodePath("MarginContainer/HBoxContainer/ScoreLabel")
+_completeTimer = NodePath("CompleteTimer")
+_youWinSound = NodePath("YouWinSound")
+_gameOverSound = NodePath("GameOverSound")
+
+_hBHearts = NodePath("MarginContainer/HBHearts")
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=839003875]
+layout_mode = 1
+anchors_preset = 10
+anchor_right = 1.0
+grow_horizontal = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MarginContainer" unique_id=231859313]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_constants/separation = 32
+
+[node name="LevelLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=1680826303]
+layout_mode = 2
+text = "LV: 1"
+label_settings = ExtResource("1_t7gxx")
+
+[node name="ScoreLabel" type="Label" parent="MarginContainer/HBoxContainer" unique_id=328841836]
+layout_mode = 2
+text = "000000"
+label_settings = ExtResource("1_t7gxx")
+
+[node name="HBHearts" type="HBoxContainer" parent="MarginContainer" unique_id=1191039845]
+layout_mode = 2
+size_flags_horizontal = 8
+size_flags_vertical = 0
+
+[node name="H1" type="TextureRect" parent="MarginContainer/HBHearts" unique_id=1312142527]
+layout_mode = 2
+texture = ExtResource("2_j1i8v")
+
+[node name="H2" type="TextureRect" parent="MarginContainer/HBHearts" unique_id=1321977679]
+layout_mode = 2
+texture = ExtResource("2_j1i8v")
+
+[node name="H3" type="TextureRect" parent="MarginContainer/HBHearts" unique_id=1756427267]
+layout_mode = 2
+texture = ExtResource("2_j1i8v")
+
+[node name="H4" type="TextureRect" parent="MarginContainer/HBHearts" unique_id=1687787118]
+layout_mode = 2
+texture = ExtResource("2_j1i8v")
+
+[node name="H5" type="TextureRect" parent="MarginContainer/HBHearts" unique_id=1575623364]
+layout_mode = 2
+texture = ExtResource("2_j1i8v")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=734113247]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.8619801, 0.38024968, 0.98555607, 0.21176471)
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ColorRect" unique_id=1047475370]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -211.0
+offset_top = -76.5
+offset_right = 211.0
+offset_bottom = 76.5
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="GameOverLabel" type="Label" parent="ColorRect/VBoxContainer" unique_id=1688427783]
+layout_mode = 2
+text = "GAME OVER"
+label_settings = ExtResource("3_3dupa")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Label2" type="Label" parent="ColorRect/VBoxContainer" unique_id=1063402456]
+layout_mode = 2
+text = "PRESS SHOOT"
+label_settings = SubResource("LabelSettings_53mpo")
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="CompleteTimer" type="Timer" parent="." unique_id=69087081]
+wait_time = 2.0
+one_shot = true
+
+[node name="YouWinSound" type="AudioStreamPlayer" parent="." unique_id=4547012]
+stream = ExtResource("5_53mpo")
+
+[node name="GameOverSound" type="AudioStreamPlayer" parent="." unique_id=526262650]
+stream = ExtResource("6_gotej")

@@ -16,7 +16,7 @@ public partial class Player : CharacterBody2D
 	public float Gravity = 690.0f;
 
 	[Export(PropertyHint.Range, "0,1000,1")]
-	public float Speed = 120.0f;
+	public float RunSpeed = 120.0f;
 
 	[Export(PropertyHint.Range, "-1000,0,1")]
 	public float JumpVelocity = -270.0f;
@@ -25,9 +25,7 @@ public partial class Player : CharacterBody2D
 	public float MaxFallVelocity = 300.0f;
 
 	[Export] public Vector2 HurtJumpVelocity = new(0, -130f);
-
 	[Export] private Sprite2D _sprite;
-
 	[Export] private Label _label;
 	[Export] private AudioStreamPlayer2D _jumpSound;
 	[Export] private AudioStreamPlayer2D _hurtSound;
@@ -35,6 +33,8 @@ public partial class Player : CharacterBody2D
 	[Export] private Timer _hurtTimer;
 	[Export] private Area2D _hitBox;
 	[Export] private AnimationPlayer _animationInvincible;
+	[Export] private int _health = 3;
+	[Export] public float FallenOffY = 300.0f;
 
 
 	private PlayerState _state = PlayerState.IDLE;
@@ -46,7 +46,7 @@ public partial class Player : CharacterBody2D
 	public bool OnFloor => IsOnFloor();
 	public bool IsHurt => _isHurt;
 
-	public override void _UnhandledInput(InputEvent @event)
+	public override void _Input(InputEvent @event)
 	{
 		if (@event.IsActionPressed("shoot"))
 		{
@@ -62,16 +62,23 @@ public partial class Player : CharacterBody2D
 
 	public override void _Ready()
 	{
+        GD.Print("Player is ready.");
+        
 		_hitBox.AreaEntered += OnHitBoxAreaEntered;
 		_hurtTimer.Timeout += OnHurtTimerTimeout;
 		_animationInvincible.AnimationFinished += OnAnimationInvicibleFinished;
+        
+        CallDeferred(nameof(LateInit));
+	}
+
+	private void LateInit()
+	{
+        SignalHub.EmitPlayerHit(_health, false);
 	}
 
 	public override void _PhysicsProcess(double delta)
 	{
 		Vector2 velocity = Velocity;
-
-		velocity.X = 0;
 
 		// Add the gravity.
 		if (!IsOnFloor())
@@ -81,51 +88,81 @@ public partial class Player : CharacterBody2D
 
 		if (!_isHurt)
 		{
-			// Handle Jump.
-			if (Input.IsActionJustPressed("jump") && IsOnFloor())
-			{
-				velocity.Y = JumpVelocity;
-				_jumpSound.Play();
-			}
-
-			if (Input.IsActionPressed("left"))
-			{
-				velocity.X = -Speed;
-				_sprite.FlipH = true;
-			}
-
-			if (Input.IsActionPressed("right"))
-			{
-				velocity.X = Speed;
-				_sprite.FlipH = false;
-			}
+			velocity = GetInput(velocity);
 		}
 
 		velocity.Y = Mathf.Clamp(velocity.Y, JumpVelocity, MaxFallVelocity);
-
 		Velocity = velocity;
+
 		MoveAndSlide();
 
+		FallenOff();
+
 		_label.Text = $"Velocity: {Velocity}\nState: {_state}";
+	}
+
+	private Vector2 GetInput(Vector2 velocity)
+	{
+		// Handle Jump.
+		if (Input.IsActionJustPressed("jump") && IsOnFloor())
+		{
+			velocity.Y = JumpVelocity;
+			_jumpSound.Play();
+		}
+
+		if (Input.IsActionPressed("left"))
+		{
+			velocity.X = -RunSpeed;
+			_sprite.FlipH = true;
+		}
+		else if (Input.IsActionPressed("right"))
+		{
+			velocity.X = RunSpeed;
+			_sprite.FlipH = false;
+		}
+		else
+		{
+			velocity.X = 0.0f;
+		}
+
+		return velocity;
+	}
+
+	private void FallenOff()
+	{
+		// Check if the enemy has fallen off the screen
+		if (GlobalPosition.Y > FallenOffY)
+		{
+			ReduceHealth(_health);
+		}
+	}
+
+	private void ReduceHealth(int reduction)
+	{
+		_health -= reduction;
+		GD.Print($"Player health: {_health}");
+		SignalHub.EmitPlayerHit(_health, true);
+	}
+
+	private void PlayHurtJump()
+	{
+		_isHurt = true;
+		_hurtTimer.Start();
+		_hurtSound.Play();
+		Velocity = HurtJumpVelocity;
 	}
 
 	private void ApplyHurt()
 	{
 		if (_isInvincible) return;
-
-		_isHurt = true;
-		_hurtTimer.Start();
-		_hurtSound.Play();
-
-		Velocity = HurtJumpVelocity;
-
+		PlayHurtJump();
+		ReduceHealth(1);
 		GoInvincible();
 	}
 
 	private void GoInvincible()
 	{
 		if (_isInvincible) return;
-
 		_isInvincible = true;
 		_animationInvincible.Play("invincible");
 	}

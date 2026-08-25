@@ -1,0 +1,260 @@
+[gd_scene format=3 uid="uid://duhd74brt2bq3"]
+
+[ext_resource type="Script" uid="uid://m56837ct5yq6" path="res://Scenes/Enemies/Boss/Boss.cs" id="1_bkrwd"]
+[ext_resource type="PackedScene" uid="uid://eeukf3327i64" path="res://Scenes/HitBox/HitBox.tscn" id="1_hxirr"]
+[ext_resource type="Texture2D" uid="uid://cpssl1f6e7myo" path="res://assets/enemies/boss/boss.png" id="1_p6b2q"]
+[ext_resource type="PackedScene" uid="uid://c5h2eblyr4rgn" path="res://Scenes/Sooter/Shooter.tscn" id="2_ycee1"]
+[ext_resource type="PackedScene" uid="uid://cr63bl81lxvpd" path="res://Scenes/Bullet/EnemyBullet/EnemyBullet.tscn" id="3_ycee1"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_p6b2q"]
+size = Vector2(41, 68)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ycee1"]
+size = Vector2(12, 322)
+
+[sub_resource type="Animation" id="Animation_bkrwd"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("Visuals:position")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, -37)]
+}
+tracks/2/type = "value"
+tracks/2/imported = false
+tracks/2/enabled = true
+tracks/2/path = NodePath("Visuals/Sprite2D:modulate")
+tracks/2/interp = 1
+tracks/2/loop_wrap = true
+tracks/2/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_p6b2q"]
+resource_name = "arrive"
+length = 0.7
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite2D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.7),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(1e-05, 1e-05), Vector2(0.5, 0.5)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0.6),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"ActivateHitBox"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_xg1aj"]
+resource_name = "attack"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.4, 1.4, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -37), Vector2(-150, -37), Vector2(0, -150), Vector2(0, -37)]
+}
+tracks/1/type = "method"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(1.4),
+"transitions": PackedFloat32Array(1),
+"values": [{
+"args": [],
+"method": &"Shoot"
+}]
+}
+
+[sub_resource type="Animation" id="Animation_5ectx"]
+resource_name = "hit"
+length = 2.0
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals/Sprite2D:modulate")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.2, 0.4, 0.6, 0.8, 1, 1.2, 1.4, 1.6, 1.8000001, 2),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1), Color(1, 0, 0, 1), Color(1, 1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_lme58"]
+resource_name = "pause"
+length = 3.0000000000000004
+step = 0.1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("Visuals:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1, 1.5, 2, 2.5, 3),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, -37), Vector2(0, -150), Vector2(0, -37), Vector2(0, -150), Vector2(0, -37), Vector2(0, -150), Vector2(0, -37)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_bkrwd"]
+_data = {
+&"RESET": SubResource("Animation_bkrwd"),
+&"arrive": SubResource("Animation_p6b2q"),
+&"attack": SubResource("Animation_xg1aj"),
+&"hit": SubResource("Animation_5ectx"),
+&"pause": SubResource("Animation_lme58")
+}
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_p6b2q"]
+animation = &"RESET"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_bkrwd"]
+animation = &"arrive"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_lme58"]
+animation = &"attack"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_5ectx"]
+animation = &"hit"
+
+[sub_resource type="AnimationNodeAnimation" id="AnimationNodeAnimation_xg1aj"]
+animation = &"pause"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_5ectx"]
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_gtnai"]
+advance_mode = 2
+advance_condition = &"on_trigger"
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_bkrwd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_lme58"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_xg1aj"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachineTransition" id="AnimationNodeStateMachineTransition_6xnkd"]
+switch_mode = 2
+advance_mode = 2
+
+[sub_resource type="AnimationNodeStateMachine" id="AnimationNodeStateMachine_5ectx"]
+states/RESET/node = SubResource("AnimationNodeAnimation_p6b2q")
+states/RESET/position = Vector2(191.33334, 66.77044)
+states/Start/position = Vector2(46.66667, 66.66667)
+states/arrive/node = SubResource("AnimationNodeAnimation_bkrwd")
+states/arrive/position = Vector2(348.66666, 66.79129)
+states/attack/node = SubResource("AnimationNodeAnimation_lme58")
+states/attack/position = Vector2(689.3333, 65.46254)
+states/hit/node = SubResource("AnimationNodeAnimation_5ectx")
+states/hit/position = Vector2(423.3333, 165.64468)
+states/pause/node = SubResource("AnimationNodeAnimation_xg1aj")
+states/pause/position = Vector2(524, 65.68475)
+transitions = ["Start", "RESET", SubResource("AnimationNodeStateMachineTransition_5ectx"), "RESET", "arrive", SubResource("AnimationNodeStateMachineTransition_gtnai"), "attack", "pause", SubResource("AnimationNodeStateMachineTransition_bkrwd"), "pause", "attack", SubResource("AnimationNodeStateMachineTransition_lme58"), "hit", "pause", SubResource("AnimationNodeStateMachineTransition_xg1aj"), "arrive", "pause", SubResource("AnimationNodeStateMachineTransition_6xnkd")]
+graph_offset = Vector2(-310, -56.355324)
+
+[node name="Boss" type="Node2D" unique_id=427948005 node_paths=PackedStringArray("_animationTree", "_trigger", "_shooter", "_visuals", "_hitBox")]
+script = ExtResource("1_bkrwd")
+_animationTree = NodePath("AnimationTree")
+_trigger = NodePath("Trigger")
+_shooter = NodePath("Visuals/Shooter")
+_visuals = NodePath("Visuals")
+_hitBox = NodePath("Visuals/HitBox")
+
+[node name="Visuals" type="Node2D" parent="." unique_id=965216282]
+position = Vector2(0, -37)
+
+[node name="Sprite2D" type="Sprite2D" parent="Visuals" unique_id=632978429]
+position = Vector2(-3, 0)
+scale = Vector2(1e-05, 1e-05)
+texture = ExtResource("1_p6b2q")
+
+[node name="HitBox" parent="Visuals" unique_id=1911436964 instance=ExtResource("1_hxirr")]
+collision_layer = 2
+collision_mask = 20
+monitoring = false
+monitorable = false
+
+[node name="CollisionShape2D" parent="Visuals/HitBox" index="0" unique_id=491525576]
+position = Vector2(-1.5, 3)
+shape = SubResource("RectangleShape2D_p6b2q")
+
+[node name="Shooter" parent="Visuals" unique_id=972794963 instance=ExtResource("2_ycee1")]
+position = Vector2(-9, -5)
+_bulletScene = ExtResource("3_ycee1")
+_speed = 100.0
+
+[node name="Trigger" type="Area2D" parent="." unique_id=1932963258]
+collision_layer = 0
+collision_mask = 4
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Trigger" unique_id=542986133]
+position = Vector2(-176, -161)
+shape = SubResource("RectangleShape2D_ycee1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1213247052]
+libraries/ = SubResource("AnimationLibrary_bkrwd")
+
+[node name="AnimationTree" type="AnimationTree" parent="." unique_id=1966782265]
+deterministic = false
+tree_root = SubResource("AnimationNodeStateMachine_5ectx")
+anim_player = NodePath("../AnimationPlayer")
+parameters/conditions/on_trigger = false
+
+[editable path="Visuals/HitBox"]

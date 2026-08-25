@@ -2,11 +2,11 @@
 
 [ext_resource type="Script" uid="uid://b6eapvnd74ed4" path="res://Scenes/Player/Player.cs" id="1_ft8w5"]
 [ext_resource type="PackedScene" uid="uid://nkn7ueh7e5dp" path="res://Scenes/PlayerCam/PlayerCam.tscn" id="2_ft8w5"]
-[ext_resource type="AudioStream" uid="uid://cj71xw2ma6qig" path="res://Assets/sound/jump.wav" id="3_h54ih"]
+[ext_resource type="AudioStream" uid="uid://cj71xw2ma6qig" path="res://assets/sound/jump.wav" id="3_h54ih"]
 [ext_resource type="PackedScene" uid="uid://eeukf3327i64" path="res://Scenes/HitBox/HitBox.tscn" id="4_ude3g"]
 [ext_resource type="PackedScene" uid="uid://c5h2eblyr4rgn" path="res://Scenes/Sooter/Shooter.tscn" id="5_jmcll"]
 [ext_resource type="PackedScene" uid="uid://cq66ode1x02ts" path="res://Scenes/Bullet/PlayerBullet/PlayerBullet.tscn" id="6_4wape"]
-[ext_resource type="AudioStream" uid="uid://cyfwd4f4j1vqo" path="res://Assets/sound/damage.wav" id="7_t26db"]
+[ext_resource type="AudioStream" uid="uid://cyfwd4f4j1vqo" path="res://assets/sound/damage.wav" id="7_t26db"]
 
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_s0eop"]
 load_path = "res://.godot/imported/player.png-e230e05e2d932a710303ee07f401e40f.ctex"
@@ -269,12 +269,13 @@ _hitBox = NodePath("HitBox")
 _animationInvincible = NodePath("AnimationInvincible")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=690807548]
+position = Vector2(0, -16)
 texture = SubResource("CompressedTexture2D_s0eop")
 hframes = 19
 frame = 13
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=274208678]
-position = Vector2(0, 5)
+position = Vector2(0, -11)
 shape = SubResource("CapsuleShape2D_78m1b")
 
 [node name="PlayerCam" parent="." unique_id=676797837 instance=ExtResource("2_ft8w5")]
@@ -302,6 +303,7 @@ advance_expression_base_node = NodePath("..")
 anim_player = NodePath("../AnimationPlayer")
 
 [node name="HitBox" parent="." unique_id=1911436964 instance=ExtResource("4_ude3g")]
+position = Vector2(0, -16)
 collision_layer = 4
 collision_mask = 10
 
@@ -310,9 +312,9 @@ position = Vector2(0, 5)
 shape = SubResource("CapsuleShape2D_euo1a")
 
 [node name="Shooter" parent="." unique_id=972794963 instance=ExtResource("5_jmcll")]
-position = Vector2(0, 8)
+position = Vector2(0, -8)
 _bulletScene = ExtResource("6_4wape")
-_speed = 100.0
+_speed = 300.0
 
 [node name="HurtSound" type="AudioStreamPlayer2D" parent="." unique_id=1676551696]
 stream = ExtResource("7_t26db")

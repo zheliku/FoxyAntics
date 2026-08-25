@@ -8,6 +8,7 @@ public partial class EnemyBase : CharacterBody2D
 	[Export] protected Area2D HitBox;
 	[Export] protected Timer Timer;
 
+	[Export] protected int _scores = 5;
 	[Export] protected float Speed = 30.0f;
 	[Export] protected float Gravity = 800.0f;
 	[Export] protected float FallenOffY = 800.0f;
@@ -31,6 +32,11 @@ public partial class EnemyBase : CharacterBody2D
 
 	public override void _Process(double delta)
 	{
+		FallenOff();
+	}
+
+	private void FallenOff()
+	{
 		// Check if the enemy has fallen off the screen
 		if (GlobalPosition.Y > FallenOffY)
 		{
@@ -53,7 +59,8 @@ public partial class EnemyBase : CharacterBody2D
 	public void Die()
 	{
 		SignalHub.EmitCreateExplosion(GlobalPosition);
-        SignalHub.EmitCreatePickup(GlobalPosition);
+		SignalHub.EmitCreatePickup(GlobalPosition);
+		SignalHub.EmitScored(_scores);
 		QueueFree();
 	}
 

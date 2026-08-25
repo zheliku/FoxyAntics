@@ -13,6 +13,13 @@ public partial class ObjectMaker : Node
         SignalHub.Instance.OnCreateExplosion += OnCreateExplosion;
         SignalHub.Instance.OnCreatePickup += OnCreatePickup;
 	}
+    
+    public override void _ExitTree()
+    {
+        SignalHub.Instance.OnCreateBullet -= OnCreateBullet;
+		SignalHub.Instance.OnCreateExplosion -= OnCreateExplosion;
+		SignalHub.Instance.OnCreatePickup -= OnCreatePickup;
+    }
 
     private void OnCreateBullet(Vector2 position, Vector2 direction, float speed, PackedScene bulletScene)
     {

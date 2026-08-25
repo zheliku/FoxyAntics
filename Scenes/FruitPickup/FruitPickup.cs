@@ -5,7 +5,7 @@ public partial class FruitPickup : Area2D
 {
 	[Export] private AnimatedSprite2D _animatedSprite2D;
 	[Export] private AudioStreamPlayer2D _sound;
-	[Export] private int _points = 2;
+	[Export] private int _scores = 2;
 
 	// Called when the node enters the scene tree for the first time.
 	public override void _Ready()
@@ -27,6 +27,7 @@ public partial class FruitPickup : Area2D
 	{
 		_sound.Play();
 		Hide();
+        SignalHub.EmitScored(_scores);
 		AreaEntered -= OnAreaEntered; // Unsubscribe to prevent multiple triggers
 	}
 }
